@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Constraint Optimizer OS</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">C</div>
+      <h2>CO-OS</h2>
+    </div>
+    <div class="nav-item active" data-page="new-run">New Run</div>
+    <div class="nav-item" data-page="current-run">Current Run</div>
+    <div class="nav-item" data-page="history">History</div>
+    <div class="nav-item" data-page="settings">Settings</div>
+  </div>
+
+  <div class="main-content">
+    <!-- NEW RUN PAGE -->
+    <div id="new-run" class="page active">
+      <h1>New Simulation</h1>
+      <div class="card">
+        <div class="form-group">
+          <label>Run Name</label>
+          <input type="text" id="run-name" placeholder="E.g. The Strategic Founder">
+        </div>
+        <div class="form-group">
+          <label>Duration (Weeks)</label>
+          <input type="number" id="run-weeks" value="12" min="4" max="52">
+        </div>
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select id="run-difficulty">
+            <option>Easy</option>
+            <option selected>Normal</option>
+            <option>Hard</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="start-run-btn">Initialize Execution</button>
+      </div>
+    </div>
+
+    <!-- CURRENT RUN PAGE -->
+    <div id="current-run" class="page">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 id="week-indicator">Week 1 / 12</h1>
+        <div id="performance-delta" class="badge">Baseline Comparison: $0</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Money</div>
+          <div class="stat-value" id="stat-money">$1,000</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Health</div>
+          <div class="stat-value" id="stat-health">80</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar-health" style="width: 80%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Stress</div>
+          <div class="stat-value" id="stat-stress">10</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar-stress" style="width: 10%; background: var(--danger)"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Skill Level</div>
+          <div class="stat-value" id="stat-skill">10</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Optionality</div>
+          <div class="stat-value" id="stat-optionality">50</div>
+        </div>
+      </div>
+
+      <div id="shock-display"></div>
+
+      <div class="card">
+        <h3 id="budget-info">Time Budget: 168 / 168 hours</h3>
+        <div class="alloc-grid">
+          <div class="form-group">
+            <label>Work (Income)</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="work" min="0" max="100" value="40">
+              <span id="val-work">40h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Skill (Study)</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="skill" min="0" max="60" value="10">
+              <span id="val-skill">10h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Health (Exercise/Cook)</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="health" min="0" max="40" value="10">
+              <span id="val-health">10h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Relationships</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="relationships" min="0" max="40" value="10">
+              <span id="val-relationships">10h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Rest (Sleep/Recover)</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="rest" min="40" max="100" value="56">
+              <span id="val-rest">56h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Admin (Life Maintenance)</label>
+            <div class="allocation-input">
+              <input type="range" class="alloc-slider" data-domain="admin" min="0" max="40" value="10">
+              <span id="val-admin">10h</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 24px; display: flex; gap: 16px;">
+          <button class="btn btn-primary" id="submit-week-btn">Execute Week</button>
+          <div id="budget-warning" style="color: var(--warning); display: none; align-items: center; font-size: 0.9rem;">
+            ⚠️ Overtime will incur stress & fatigue penalties
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="history" class="page">
+      <h1>Run History</h1>
+      <div id="runs-list"></div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="settings" class="page">
+      <h1>System Configuration</h1>
+      <div class="card">
+        <div class="form-group">
+          <label>Shock Probability (0-1)</label>
+          <input type="number" id="set-shock-rate" step="0.1" value="0.2">
+        </div>
+        <button class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
